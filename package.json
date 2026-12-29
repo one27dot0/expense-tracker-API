@@ -1,0 +1,32 @@
+{
+  "name": "expense-tracker-api",
+  "version": "1.0.0",
+  "description": "A REST API for tracking personal expenses, built with Node.js and Express. This is my main learning project — being built in public over a 14-week roadmap, starting with an in-memory version and growing into a fully tested, authenticated, deployed API backed by PostgreSQL.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "contract:emit": "prisma contract emit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "prisma": "^8.0.1",
+    "tsx": "^4.23.17",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "@prisma/orm-family-sql": "^8.0.1",
+    "@prisma/orm-framework": "^8.0.1",
+    "@prisma/orm-postgres": "^8.0.1",
+    "@prisma/orm-target-postgres": "^8.0.1",
+    "@prisma/orm-toolchain": "^8.0.1",
+    "@types/pg": "^8.23.1",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1",
+    "temporal-polyfill": "^1.0.9"
+  }
+}

@@ -1,0 +1,31 @@
+// use prisma-8
+// Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model Categories {
+  id        Uuid                                  @id(map: "categories_pkey") @default(sql`gen_random_uuid()`)
+  name      String(storage: varchar, length: 150) @unique(map: "categories_name_key")
+  createdAt DateTime(precision: 6)                @default(now()) @map("created_at")
+  expenses  Expenses[]
+
+  @@map("categories")
+}
+
+model Expenses {
+  id         Uuid                             @id(map: "expenses_pkey") @default(sql`gen_random_uuid()`)
+  categoryId Uuid                             @map("category_id")
+  amount     Decimal(precision: 12, scale: 2)
+  date       Date
+  createdAt  DateTime(precision: 6)           @default(now()) @map("created_at")
+  updatedAt  DateTime(precision: 6)           @default(now()) @map("updated_at")
+  note       String?
+  category   Categories                       @relation(fields: [categoryId], references: [id], onDelete: Restrict, map: "expenses_category_id_fkey", index: false)
+
+  @@index([sort(date, Desc)], map: "idx_expenses_date")
+  @@check(expression: sql`(amount > (0)::numeric)`, map: "expenses_amount_check")
+  @@map("expenses")
+}
